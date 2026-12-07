@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kactus-web
+  labels:
+    app: kactus-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kactus-web
+  template:
+    metadata:
+      labels:
+        app: kactus-web
+    spec:
+      containers:
+        - name: kactus-web
+          image: gsz116/kactus-web:gs-1.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"

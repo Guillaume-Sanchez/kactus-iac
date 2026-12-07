@@ -1,0 +1,18 @@
+name: Validate Kubernetes Manifests
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Vérifier la syntaxe des manifestes YAML
+        run: |
+          sudo apt-get update && sudo apt-get install -y yamllint
+          yamllint -d "{extends: default, rules: {line-length: {max: 120}, document-start: disable}}" k8s/
