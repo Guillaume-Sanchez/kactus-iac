@@ -1,21 +1,23 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: mariadb
+  name: kactus-db
+  labels:
+    app: kactus-db
 spec:
   replicas: 1
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      app: mariadb
+      app: kactus-db
   template:
     metadata:
       labels:
-        app: mariadb
+        app: kactus-db
     spec:
       containers:
-        - name: mariadb
+        - name: kactus-db
           image: mariadb:11
           env:
             - name: MYSQL_ROOT_PASSWORD
@@ -25,6 +27,13 @@ spec:
                   key: MYSQL_ROOT_PASSWORD
           ports:
             - containerPort: 3306
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"
           volumeMounts:
             - name: db-data
               mountPath: /var/lib/mysql
@@ -37,15 +46,3 @@ spec:
         - name: init-script
           configMap:
             name: mariadb-init-sql
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: mariadb-service
-spec:
-  selector:
-    app: mariadb
-  ports:
-    - port: 3306
-      targetPort: 3306
-      
