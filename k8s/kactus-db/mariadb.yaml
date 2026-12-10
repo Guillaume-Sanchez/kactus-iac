@@ -15,28 +15,28 @@ spec:
         app: mariadb
     spec:
       containers:
-      - name: mariadb
-        image: mariadb:11
-        env:
-        - name: MYSQL_ROOT_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: mariadb-root-secret
-              key: MYSQL_ROOT_PASSWORD
-        ports:
-        - containerPort: 3306
-        volumeMounts:
-        - name: db-data
-          mountPath: /var/lib/mysql
-        - name: init-script
-          mountPath: /docker-entrypoint-initdb.d
+        - name: mariadb
+          image: mariadb:11
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mariadb-root-secret
+                  key: MYSQL_ROOT_PASSWORD
+          ports:
+            - containerPort: 3306
+          volumeMounts:
+            - name: db-data
+              mountPath: /var/lib/mysql
+            - name: init-script
+              mountPath: /docker-entrypoint-initdb.d
       volumes:
-      - name: db-data
-        persistentVolumeClaim:
-          claimName: mariadb-pvc
-      - name: init-script
-        configMap:
-          name: mariadb-init-sql
+        - name: db-data
+          persistentVolumeClaim:
+            claimName: mariadb-pvc
+        - name: init-script
+          configMap:
+            name: mariadb-init-sql
 ---
 apiVersion: v1
 kind: Service
@@ -46,5 +46,5 @@ spec:
   selector:
     app: mariadb
   ports:
-  - port: 3306
-    targetPort: 3306
+    - port: 3306
+      targetPort: 3306
