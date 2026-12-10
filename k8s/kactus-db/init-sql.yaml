@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mariadb-init-sql
+data:
+  init.sql: |
+    CREATE DATABASE IF NOT EXISTS wordpress;
+    CREATE USER IF NOT EXISTS 'wp_user'@'%' IDENTIFIED BY 'MotDePasseWP';
+    GRANT ALL PRIVILEGES ON wordpress.* TO 'wp_user'@'%';
+
+    CREATE DATABASE IF NOT EXISTS grafana;
+    CREATE USER IF NOT EXISTS 'grafana_user'@'%' IDENTIFIED BY 'MotDePasseGrafana';
+    GRANT ALL PRIVILEGES ON grafana.* TO 'grafana_user'@'%';
+
+    FLUSH PRIVILEGES;
