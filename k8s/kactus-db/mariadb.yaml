@@ -46,4 +46,3 @@ spec:
         - name: init-script
           configMap:
             name: mariadb-init-sql
-            
