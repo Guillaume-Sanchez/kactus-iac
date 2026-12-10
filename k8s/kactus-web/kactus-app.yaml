@@ -19,7 +19,7 @@ spec:
           image: gsz116/kactus-web:gs-1.0
           env:
             - name: WORDPRESS_DB_HOST
-              value: mariadb-service.database.svc.cluster.local
+              value: kactus-db-service.database.svc.cluster.local
             - name: WORDPRESS_DB_NAME
               value: wordpress
             - name: WORDPRESS_DB_USER
