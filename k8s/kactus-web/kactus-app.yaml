@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kactus-web
+  labels:
+    app: kactus-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kactus-web
+  template:
+    metadata:
+      labels:
+        app: kactus-web
+    spec:
+      containers:
+        - name: kactus-web
+          image: gsz116/kactus-web:gs-1.0
+          env:
+            - name: WORDPRESS_DB_HOST
+              value: mariadb-service.database.svc.cluster.local
+            - name: WORDPRESS_DB_NAME
+              value: wordpress
+            - name: WORDPRESS_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: kactus-db-secret
+                  key: DB_USER
+            - name: WORDPRESS_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: kactus-db-secret
+                  key: DB_PASSWORD
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          volumeMounts:
+            - name: wp-uploads
+              mountPath: /var/www/html/wp-content/uploads
+      volumes:
+        - name: wp-uploads
+          persistentVolumeClaim:
+            claimName: kactus-wp-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kactus-web-service
+spec:
+  selector:
+    app: kactus-web
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kactus-web-ingress
+spec:
+  rules:
+    - host: kactus.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: kactus-web-service
+                port:
+                  number: 80
