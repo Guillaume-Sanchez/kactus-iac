@@ -9,7 +9,7 @@ data:
     GRANT ALL PRIVILEGES ON wordpress.* TO 'wp_user'@'%';
 
     CREATE DATABASE IF NOT EXISTS grafana;
-    CREATE USER IF NOT EXISTS 'grafana_user'@'%' IDENTIFIED BY 'MotDePasseGrafana';
-    GRANT ALL PRIVILEGES ON grafana.* TO 'grafana_user'@'%';
+    CREATE USER IF NOT EXISTS 'grafana_user'@'%' IDENTIFIED BY 'grafana';
+    GRANT ALL PRIVILEGES ON grafana.* TO 'grafana'@'%';
 
     FLUSH PRIVILEGES;
