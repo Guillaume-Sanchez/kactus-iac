@@ -5,7 +5,7 @@ metadata:
 spec:
   replicas: 1
   strategy:
-    type: Recreate # Évite que deux pods verrouillent le même volume disque en même temps
+    type: Recreate
   selector:
     matchLabels:
       app: mariadb
